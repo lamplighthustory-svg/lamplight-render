@@ -1,0 +1,3 @@
+const CUE=[0.54, 2.66, 7.61, 11.31, 14.71, 17.36, 21.38, 24.95, 28.8];
+const DUR=36.96;
+const SENT=["July 1324.", "Mansa Musa, the king of Mali, rides up to the gates of Cairo.", "And he brings more gold than this city has ever seen.", "Thousands of servants walk ahead of him, dressed in silk.", "Camels follow, loaded with gold dust.", "He gives it away to officials, to merchants, to the poor in the streets.", "People still call him the richest man who ever lived.", "But when he left Cairo, gold there was worth less than when he came.", "And on the way home, the richest man in the world had to borrow money."];

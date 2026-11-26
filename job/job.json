@@ -1,0 +1,42 @@
+{
+ "page": "ep23v5.html",
+ "chunks": [
+  [
+   "p0",
+   0.0,
+   30.0
+  ]
+ ],
+ "crf": 18,
+ "maps": [
+  "bm15_amr.jpg",
+  "bm15_asia.jpg",
+  "bm15_atl.jpg",
+  "bm15_bal.jpg",
+  "bm15_cal.jpg",
+  "bm15_cam.jpg",
+  "bm15_ce.jpg",
+  "bm15_de.jpg",
+  "bm15_emp.jpg",
+  "bm15_eng.jpg",
+  "bm15_eur.jpg",
+  "bm15_grl.jpg",
+  "bm15_hajj.jpg",
+  "bm15_ita.jpg",
+  "bm15_jpn.jpg",
+  "bm15_kyu.jpg",
+  "bm15_mali.jpg",
+  "bm15_mex.jpg",
+  "bm15_nat.jpg",
+  "bm15_ned.jpg",
+  "bm15_ott.jpg",
+  "bm15_per.jpg",
+  "bm15_pnw.jpg",
+  "bm15_six.jpg",
+  "bm15_wa.jpg",
+  "bm15_world.jpg",
+  "bm15_world2.jpg",
+  "bm15_zan.jpg"
+ ],
+ "stamp": "20261126-224745"
+}

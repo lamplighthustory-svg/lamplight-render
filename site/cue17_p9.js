@@ -1,0 +1,3 @@
+const CUE=[0.43, 2.05, 4.58, 8.96, 13.17, 15.66, 18.85, 20.6, 23.88, 27.19];
+const DUR=36.97;
+const SENT=["Could it happen again?", "It already has, on a smaller scale.", "In 1815, the Tambora volcano in Indonesia exploded.", "The next year, 1816, became known as the Year Without a Summer.", "It snowed in June in New England.", "Today, scientists watch volcanoes all over the world.", "We can't stop an eruption.", "But this time, at least, we'd know why the sun went dark.", "If you liked this, subscribe for more strange stories from history.", "And tell me in the comments: would you rather live through 536, or through the Black Death?"];
