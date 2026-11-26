@@ -16,7 +16,7 @@ GH = shutil.which('gh') or r'C:\Program Files\GitHub CLI\gh.exe'
 ap = argparse.ArgumentParser()
 ap.add_argument('build'); ap.add_argument('page'); ap.add_argument('mix'); ap.add_argument('final')
 ap.add_argument('--parts', default=','.join(f'p{i}' for i in range(10))); ap.add_argument('--chunk', type=float, default=30)
-ap.add_argument('--test'); ap.add_argument('--crf', type=int, default=18); ap.add_argument('--prep-only', action='store_true')
+ap.add_argument('--test'); ap.add_argument('--img-from', default=''); ap.add_argument('--crf', type=int, default=18); ap.add_argument('--prep-only', action='store_true')
 a = ap.parse_args()
 B = os.path.abspath(a.build)
 
@@ -29,6 +29,10 @@ for f in want:
     if os.path.exists(os.path.join(B, f)): shutil.copy2(os.path.join(B, f), SITE)
 if os.path.exists(os.path.join(B, 'bg', 'grain.png')): shutil.copy2(os.path.join(B, 'bg', 'grain.png'), os.path.join(SITE, 'bg'))
 src_img = set(os.listdir(os.path.join(B, 'img')))
+if a.img_from:
+    used = set()
+    for f in a.img_from.split(','): used |= set(re.findall(r"['\"/]([\w.-]+\.jpg)", open(os.path.join(B, f), encoding='utf-8').read()))
+    src_img &= used
 for f in os.listdir(os.path.join(SITE, 'img')):
     if f not in src_img: os.remove(os.path.join(SITE, 'img', f))
 for f in src_img:
