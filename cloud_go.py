@@ -45,7 +45,7 @@ if a.test:
     p, t0, t1 = a.test.split(':'); chunks = [[p, float(t0), float(t1)]]
 else:
     for p in a.parts.split(','):
-        cue = [f for f in os.listdir(B) if re.match(rf'cue\d+_{p}\.js$', f)][0]
+        ep = re.search(r'ep(\d+)', a.page).group(1); cue = f'cue{ep}_{p}.js'   # the page's own episode (old cue files live in the same folder)
         d = float(re.search(r'DUR=([0-9.]+)', open(os.path.join(B, cue), encoding='utf-8').read()).group(1)); t = 0.0
         while t < d - 1e-6:
             t1 = min(d, t + a.chunk); chunks.append([p, round(t, 4), round(t1, 4)]); t = t1
@@ -59,7 +59,10 @@ if a.prep_only: sys.exit(0)
 run(GIT, '-C', HERE, 'add', '-A')
 run(GIT, '-C', HERE, 'commit', '-q', '-m', f'render {os.path.basename(a.final)} {stamp}')
 sha = out(GIT, '-C', HERE, 'rev-parse', 'HEAD')
-run(GIT, '-C', HERE, 'push', '-q')
+for _try in range(3):
+    if subprocess.run([GIT, '-C', HERE, 'push', '-q']).returncode == 0: break
+    log('push failed, retrying...'); time.sleep(10)
+else: sys.exit('git push failed 3 times')
 repo = out(GIT, '-C', HERE, 'remote', 'get-url', 'origin').removesuffix('.git')
 log('pushed, waiting for GitHub to start...')
 rid = None
@@ -71,13 +74,16 @@ for _ in range(60):
 if not rid: sys.exit('GitHub did not start the render - check the Actions tab')
 log('rendering on GitHub:', f'{repo}/actions/runs/{rid}')
 st = time.time()
-w = subprocess.run([GH, 'run', 'watch', rid, '-R', repo, '--exit-status', '--interval', '30'], cwd=HERE, stdout=subprocess.DEVNULL)
-if w.returncode: sys.exit(f'render FAILED - open {repo}/actions/runs/{rid}')
+while json.loads(out(GH, 'run', 'view', rid, '-R', repo, '--json', 'status'))['status'] != 'completed': time.sleep(30)   # 'gh run watch' returned early without a TTY
+if json.loads(out(GH, 'run', 'view', rid, '-R', repo, '--json', 'conclusion'))['conclusion'] != 'success': sys.exit(f'render FAILED - open {repo}/actions/runs/{rid}')
 log(f'render done in {(time.time() - st) / 60:.1f} min, downloading...')
 
 # 4. download + add the audio
 dl = os.path.join(B, 'out', 'cloud_' + stamp); os.makedirs(dl, exist_ok=True)
-run(GH, 'run', 'download', rid, '-R', repo, '-n', 'video_only', '-D', dl)
+for _try in range(5):   # big downloads can drop on a slow line
+    if subprocess.run([GH, 'run', 'download', rid, '-R', repo, '-n', 'video_only', '-D', dl]).returncode == 0: break
+    log('download failed, retrying...'); shutil.rmtree(dl, ignore_errors=True); os.makedirs(dl); time.sleep(15)
+else: sys.exit('download failed 5 times')
 vid = os.path.join(dl, 'video_only.mp4')
 if a.test:
     dst = os.path.join(os.path.dirname(os.path.abspath(a.final)), 'cloud_test.mp4'); shutil.copy(vid, dst)
