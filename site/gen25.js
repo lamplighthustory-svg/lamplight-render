@@ -5,7 +5,7 @@
 //       ['Y', si, off, img, '1192', 'sub']   year title over a dimmed image
 //       ['Q', si, off, img, 'quote', 'who']   quote card over a dimmed image
 //       ['T', si, off, 'line1', 'line2']      black title card
-const yb23 = (lt, y, sub) => { const fs = Math.min(220, Math.round(1650 / Math.max(1, y.length * .62))); const a = prog(lt, .1, .5); return `<g opacity="${a}"><text x="960" y="${520 + fs * .36}" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="${fs}" fill="#f2ead8" stroke="${INK}" stroke-width="${Math.max(6, fs / 18)}" paint-order="stroke">${y}</text>${sub ? `<text x="960" y="${520 + fs * .36 + 100}" text-anchor="middle" font-family="Georgia,serif" font-size="56" fill="#ffd27a" stroke="${INK}" stroke-width="8" paint-order="stroke" letter-spacing="6">${sub}</text>` : ''}</g>`; };
+const yb23 = (lt, y, sub) => { const fs = Math.min(220, Math.round(1500 / Math.max(1, y.length * .7))); const a = prog(lt, .1, .5); return `<g opacity="${a}"><text x="960" y="${520 + fs * .36}" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="${fs}" fill="#f2ead8" stroke="${INK}" stroke-width="${Math.max(6, fs / 18)}" paint-order="stroke">${y}</text>${sub ? `<text x="960" y="${520 + fs * .36 + 100}" text-anchor="middle" font-family="Georgia,serif" font-size="56" fill="#ffd27a" stroke="${INK}" stroke-width="8" paint-order="stroke" letter-spacing="6">${sub}</text>` : ''}</g>`; };
 (function () {
 const OFF = OFFS[PART] || 0, M = { nocut: 1, nodust: 1 };
 const V = fn => (t, lt) => defs4() + fn(t, lt);
