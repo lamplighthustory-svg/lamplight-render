@@ -37,7 +37,7 @@ rows.forEach((x, i) => { if (['I', 'Y', 'Q'].includes(x.r[0])) lastImg = x.r[3];
   else if (r[0] === 'K') add(0, V((t, lt) => black4(t) + frame4(t, lt, r[3], { w: 640, h: 880, kb: .1, kbd: Math.max(d, 1), dark: .3 + .05 * Math.sin(t * 2), cap: r[4] || '' }) + (r[5] === 0 ? '' : lab4(lt, 1.2, '?', 960, 580, { bold: 1, fs: 240, col: '#e8c56a' }))));
   else if (r[0] === 'Y') add(0, V((t, lt) => full4(t, lt, r[3], { z0: 1.1, z1: 1.2, d }) + dim15(.45) + yb23(lt, r[4], r[5] || '')));
   else if (r[0] === 'Q') add(0, V((t, lt) => full4(t, lt, r[3], { z0: 1.1, z1: 1.2, d }) + dim15(.55) + quoteA(lt, r[4], r[5] || '')));
-  else if (r[0] === 'T') add(0, V((t, lt) => black4(t) + `<g opacity="${clamp(lt / .4)}"><text x="960" y="490" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="100" fill="#f2ead8" letter-spacing="4">${r[3]}</text><text x="960" y="610" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="100" fill="${PINK}" letter-spacing="4">${r[4] || ''}</text></g>`));
+  else if (r[0] === 'T') add(0, V((t, lt) => black4(t) + `<g opacity="${clamp(lt / .4)}"><text x="960" y="490" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="${Math.min(100, Math.round(1700 / (String(r[3]).length * .72)))}" fill="#f2ead8" letter-spacing="4">${r[3]}</text><text x="960" y="610" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="${Math.min(100, Math.round(1700 / (String(r[4] || 'x').length * .72)))}" fill="${PINK}" letter-spacing="4">${r[4] || ''}</text></g>`));
 });
 window.SHOTS = build(SH);
 })();
